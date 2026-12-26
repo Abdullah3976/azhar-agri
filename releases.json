@@ -1,0 +1,28 @@
+{
+  "latest": {
+    "version": "1.0.23",
+    "build": 23,
+    "date": "2026-12-26",
+    "dateLabel": "٢٦ ديسمبر ٢٠٢٦",
+    "platform": "أندرويد",
+    "sizeLabel": "~58 ميجا",
+    "sizeBytes": 60463737,
+    "url": "https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.20/AZHAR-AGRI-1.0.23%2B23.apk",
+    "fileName": "AZHAR-AGRI.apk"
+  },
+  "releases": [
+    {
+      "version": "1.0.23",
+      "date": "2026-12-26",
+      "dateLabel": "٢٦ ديسمبر ٢٠٢٦",
+      "changes": [
+        "تغيير معرّف التطبيق (Package ID)",
+        "تصميم جديد بالكامل",
+        "بار سفلي بخمس تابات",
+        "صفحة ملف شخصي",
+        "صفحة «امتحاناتي ونتايحي»",
+        "إشعارات وتنبيهات"
+      ]
+    }
+  ]
+}
