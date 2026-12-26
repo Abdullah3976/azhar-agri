@@ -1,5 +1,5 @@
 /* AZHAR AGRI landing page — interactions
-   بيانات الإصدارات كلها في releases.json — أي نسخة جديدة تتعدّل هناك بس. */
+   بيانات الإصدارات كلها في updates.json — أي نسخة جديدة تتعدّل هناك بس. */
 (function () {
   'use strict';
 
@@ -29,84 +29,42 @@
 
   observeReveals(document.querySelectorAll('.reveal'));
 
-  /* ---------- release data (single source of truth: releases.json) ---------- */
+  /* ---------- version data (single source of truth: updates.json) ---------- */
   var btn = document.getElementById('downloadBtn');
   var metaLine = document.getElementById('metaLine');
   var ctaMeta = document.getElementById('ctaMeta');
-  var releaseList = document.getElementById('releaseList');
   var APK_FALLBACK = btn ? btn.getAttribute('href') : '';
   var apkUrl = APK_FALLBACK;
   var apkFileName = 'AZHAR-AGRI.apk';
 
   function text(el, value) { if (el && value) el.textContent = value; }
 
-  function renderReleases(data) {
-    var latest = data && data.latest;
-    if (!latest) return;
+  function formatSize(size) {
+    if (!size) return '';
+    var m = String(size).match(/([\d.]+)/);
+    return m ? '~' + m[1] + ' ميجا' : size;
+  }
 
-    if (latest.url) {
-      apkUrl = latest.url;
+  function applyUpdates(data) {
+    var versions = (data && data.versions) || [];
+    var current = null;
+    for (var i = 0; i < versions.length; i++) {
+      if (versions[i] && versions[i].version === (data && data.latest)) { current = versions[i]; break; }
+    }
+    if (!current) current = versions[0];
+    if (!current) return;
+
+    if (current.url) {
+      apkUrl = current.url;
       if (btn) {
         btn.setAttribute('href', apkUrl);
-        apkFileName = latest.fileName || apkFileName;
         btn.setAttribute('download', apkFileName);
       }
     }
 
-    text(metaLine, 'الإصدار ' + latest.version + ' · ' + latest.platform +
-      ' · الحجم ' + latest.sizeLabel + ' · مش محتاج حساب على جوجل بلاي');
-
-    text(ctaMeta, 'الإصدار ' + latest.version + ' · ' + latest.platform +
-      ' · ' + latest.sizeLabel + ' · مجاني للطلاب.');
-
-    if (!releaseList || !data.releases || !data.releases.length) return;
-
-    releaseList.textContent = '';
-    data.releases.forEach(function (rel, index) {
-      var li = document.createElement('li');
-      li.className = 'release reveal';
-
-      var card = document.createElement('div');
-      card.className = 'release-card';
-
-      var head = document.createElement('div');
-      head.className = 'release-head';
-
-      var ver = document.createElement('span');
-      ver.className = 'release-ver';
-      ver.textContent = rel.version;
-      head.appendChild(ver);
-
-      var date = document.createElement('span');
-      date.className = 'release-date';
-      date.textContent = rel.dateLabel || rel.date || '';
-      head.appendChild(date);
-
-      if (index === 0) {
-        var badge = document.createElement('span');
-        badge.className = 'release-badge';
-        badge.textContent = 'آخر نسخة';
-        head.appendChild(badge);
-      }
-
-      card.appendChild(head);
-
-      if (rel.changes && rel.changes.length) {
-        var ul = document.createElement('ul');
-        ul.className = 'release-changes';
-        rel.changes.forEach(function (change) {
-          var item = document.createElement('li');
-          item.textContent = change;
-          ul.appendChild(item);
-        });
-        card.appendChild(ul);
-      }
-
-      li.appendChild(card);
-      releaseList.appendChild(li);
-    });
-
-    observeReveals(releaseList.querySelectorAll('.reveal'));
+    text(metaLine, 'الإصدار ' + current.version + ' · أندرويد · الحجم ' + formatSize(current.size) +
+      ' · مش محتاج حساب على جوجل بلاي');
+    text(ctaMeta, 'الإصدار ' + current.version + ' · أندرويد · ' + formatSize(current.size) + ' · مجاني للطلاب.');
   }
 
   /* ---------- download with progress ---------- */
@@ -221,9 +179,9 @@
     });
   }
 
-  fetch('releases.json', { cache: 'no-store' })
-    .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('no-releases')); })
-    .then(renderReleases)
+  fetch('updates.json', { cache: 'no-store' })
+    .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('no-updates')); })
+    .then(applyUpdates)
     .catch(function () { /* keep the static fallback already in the HTML */ })
     .then(wireDownload);
 
