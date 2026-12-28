@@ -62,6 +62,18 @@
       }
     }
 
+    var altLine = document.getElementById('altLine');
+    var btn32 = document.getElementById('downloadBtn32');
+    if (altLine && btn32) {
+      if (current.url32) {
+        btn32.setAttribute('href', current.url32);
+        btn32.setAttribute('download', 'AZHAR-AGRI-32bit.apk');
+        altLine.hidden = false;
+      } else {
+        altLine.hidden = true;
+      }
+    }
+
     text(metaLine, 'الإصدار ' + current.version + ' · أندرويد · الحجم ' + formatSize(current.size) +
       ' · مش محتاج حساب على جوجل بلاي');
     text(ctaMeta, 'الإصدار ' + current.version + ' · أندرويد · ' + formatSize(current.size) + ' · مجاني للطلاب.');

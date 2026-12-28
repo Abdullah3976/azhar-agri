@@ -132,6 +132,19 @@ p{margin:0}
 .cta{margin-top:34px}
 .meta{margin-top:14px;font-size:13.5px;color:rgba(255,255,255,.6);font-weight:400}
 
+/* سطر النسخة الأقدم: ظاهر وواضح (حجم مقروء ولون الصفحة) بس أقل وزنًا من
+   الزرار الأساسي، وجوه مباشرة تحته عشان ميبقاش مدفون في آخر الصفحة. */
+.dl-alt{
+  margin-top:12px;font-size:15px;line-height:1.9;
+  color:rgba(255,255,255,.9);font-weight:500;
+}
+.dl-alt[hidden]{display:none}
+.dl-alt a{
+  color:var(--gold,#C9A961);font-weight:800;
+  text-decoration:underline;text-underline-offset:4px;
+}
+.dl-alt a:hover{color:#E7CE8F}
+
 /* download status */
 .dl-status{margin-top:18px;max-width:420px}
 .dl-status[hidden]{display:none}
