@@ -69,6 +69,9 @@
         btn32.setAttribute('href', current.url32);
         btn32.setAttribute('download', 'AZHAR-AGRI-32bit.apk');
         altLine.hidden = false;
+        // كشف 32 بت من المتصفح: بنغيّر الزرار الأساسي بس لو المتصفح قالها
+        // صريحة. لو مش متأكدين بنسيب الأساسي 64 والزرار التاني ظاهر.
+        pickByBitness(current.url32, current.url);
       } else {
         altLine.hidden = true;
       }
@@ -77,6 +80,33 @@
     text(metaLine, 'الإصدار ' + current.version + ' · أندرويد · الحجم ' + formatSize(current.size) +
       ' · مش محتاج حساب على جوجل بلاي');
     text(ctaMeta, 'الإصدار ' + current.version + ' · أندرويد · ' + formatSize(current.size) + ' · مجاني للطلاب.');
+  }
+
+  /// bitness من userAgentData: '32' معناها المتصفح نفسه 32 بت، يعني الجهاز
+  /// غالبًا 32 بت بس. بنستخدمها بس لما تكون صريحة، ومنخمّنش غير كده.
+  function pickByBitness(url32, url64) {
+    try {
+      var ua = navigator.userAgentData;
+      if (!ua || !ua.getHighEntropyValues || !url32) return;
+      ua.getHighEntropyValues(['bitness']).then(function (v) {
+        if (String(v && v.bitness) !== '32') return;
+        apkUrl = url32;
+        apkFileName = 'AZHAR-AGRI-32bit.apk';
+        if (btn) {
+          btn.setAttribute('href', url32);
+          btn.setAttribute('download', apkFileName);
+        }
+        var altLabel = document.getElementById('altLabel');
+        var btn32 = document.getElementById('downloadBtn32');
+        if (altLabel && url64) {
+          altLabel.textContent = 'موبايلك بياخد نسخة 64 بت؟ نزّل النسخة الكاملة';
+          if (btn32) {
+            btn32.setAttribute('href', url64);
+            btn32.setAttribute('download', 'AZHAR-AGRI-64bit.apk');
+          }
+        }
+      }).catch(function () {});
+    } catch (e) {}
   }
 
   /* ---------- download with progress ---------- */

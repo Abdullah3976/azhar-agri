@@ -139,6 +139,17 @@ p{margin:0}
   color:rgba(255,255,255,.9);font-weight:500;
 }
 .dl-alt[hidden]{display:none}
+/* زرار 32 بت: واضح تحت الزرار الأساسي، بنفس هوية التصميم (حد ذهبي وخلفية شفافة) */
+.btn-32{
+  margin-top:12px;
+  background:transparent;
+  color:var(--gold-soft,#E7CE8F);
+  border:1.5px solid rgba(201,169,97,.65);
+  font-size:16px;font-weight:700;padding:13px 26px;
+  box-shadow:none;
+}
+.btn-32:hover{background:rgba(201,169,97,.12);transform:translateY(-1px)}
+.btn-32:active{transform:scale(.98)}
 .dl-alt a{
   color:var(--gold,#C9A961);font-weight:800;
   text-decoration:underline;text-underline-offset:4px;
@@ -323,6 +334,7 @@ p{margin:0}
   .brand-text small{font-size:9.5px;letter-spacing:2px}
   .site-header .btn-ghost{display:none}
   .btn-download{width:100%;max-width:340px}
+  .btn-32{width:100%;max-width:340px}
 }
 
 @media (max-width:420px){
