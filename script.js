@@ -69,9 +69,6 @@
         btn32.setAttribute('href', current.url32);
         btn32.setAttribute('download', 'AZHAR-AGRI-32bit.apk');
         altLine.hidden = false;
-        // كشف 32 بت من المتصفح: بنغيّر الزرار الأساسي بس لو المتصفح قالها
-        // صريحة. لو مش متأكدين بنسيب الأساسي 64 والزرار التاني ظاهر.
-        pickByBitness(current.url32, current.url);
       } else {
         altLine.hidden = true;
       }
@@ -82,44 +79,19 @@
     text(ctaMeta, 'الإصدار ' + current.version + ' · أندرويد · ' + formatSize(current.size) + ' · مجاني للطلاب.');
   }
 
-  /// bitness من userAgentData: '32' معناها المتصفح نفسه 32 بت، يعني الجهاز
-  /// غالبًا 32 بت بس. بنستخدمها بس لما تكون صريحة، ومنخمّنش غير كده.
-  function pickByBitness(url32, url64) {
-    try {
-      var ua = navigator.userAgentData;
-      if (!ua || !ua.getHighEntropyValues || !url32) return;
-      ua.getHighEntropyValues(['bitness']).then(function (v) {
-        if (String(v && v.bitness) !== '32') return;
-        apkUrl = url32;
-        apkFileName = 'AZHAR-AGRI-32bit.apk';
-        if (btn) {
-          btn.setAttribute('href', url32);
-          btn.setAttribute('download', apkFileName);
-        }
-        var altLabel = document.getElementById('altLabel');
-        var btn32 = document.getElementById('downloadBtn32');
-        if (altLabel && url64) {
-          altLabel.textContent = 'موبايلك بياخد نسخة 64 بت؟ نزّل النسخة الكاملة';
-          if (btn32) {
-            btn32.setAttribute('href', url64);
-            btn32.setAttribute('download', 'AZHAR-AGRI-64bit.apk');
-          }
-        }
-      }).catch(function () {});
-    } catch (e) {}
-  }
-
-  /* ---------- download with progress ---------- */
-  function wireDownload() {
-    if (!btn) return;
-
+  /* ---------- download with progress (both buttons) ---------- */
+  function wireOne(button) {
+    if (!button) return;
     var status = document.getElementById('dlStatus');
     var track = document.getElementById('dlTrack');
     var fill = document.getElementById('dlFill');
     var textEl = document.getElementById('dlText');
-    var label = btn.querySelector('.btn-label');
+    var label = button.querySelector('.btn-label');
+    var defaultLabel = label ? label.textContent : '';
     var busy = false;
 
+    function url() { return button.getAttribute('href') || ''; }
+    function fileName() { return button.getAttribute('download') || 'AZHAR-AGRI.apk'; }
     function setLabel(t) { if (label) label.textContent = t; }
 
     function setDeterminate(pct) {
@@ -142,37 +114,40 @@
     }
 
     function saveBlob(blob) {
-      var url = URL.createObjectURL(blob);
+      var blobUrl = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url;
-      a.download = apkFileName;
+      a.href = blobUrl;
+      a.download = fileName();
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 60000);
     }
 
     function nativeDownload() {
       var a = document.createElement('a');
-      a.href = apkUrl;
-      a.download = apkFileName;
+      a.href = url();
+      a.download = fileName();
       a.rel = 'noopener';
       document.body.appendChild(a);
       a.click();
       a.remove();
     }
 
-    btn.addEventListener('click', function (event) {
+    button.addEventListener('click', function (event) {
       event.preventDefault();
       if (busy) return;
       busy = true;
+
+      var target = url();
+      if (!target) { busy = false; return; }
 
       status.hidden = false;
       setDeterminate(0);
       setIndeterminate('جاري تجهيز التحميل…');
       setLabel('جاري التحميل…');
 
-      fetch(apkUrl, { cache: 'no-store', credentials: 'omit' })
+      fetch(target, { cache: 'no-store', credentials: 'omit' })
         .then(function (res) {
           var total = Number(res.headers.get('content-length')) || 0;
           if (!res.ok || !res.body || !total) throw new Error('progress-unavailable');
@@ -209,16 +184,21 @@
           setTimeout(function () {
             textEl.textContent = 'لو التحميل ما بدأش خلال ثواني، ';
             var link = document.createElement('a');
-            link.href = apkUrl;
-            link.setAttribute('download', apkFileName);
+            link.href = target;
+            link.setAttribute('download', fileName());
             link.textContent = 'اضغط هنا للتحميل المباشر';
             textEl.appendChild(link);
             textEl.appendChild(document.createTextNode('.'));
-            setLabel('تحميل التطبيق');
+            setLabel(defaultLabel);
             busy = false;
           }, 8000);
         });
     });
+  }
+
+  function wireDownload() {
+    wireOne(document.getElementById('downloadBtn'));
+    wireOne(document.getElementById('downloadBtn32'));
   }
 
   fetch('updates.json', { cache: 'no-store' })

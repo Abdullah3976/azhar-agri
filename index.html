@@ -53,19 +53,26 @@
         <p class="lede reveal">تطبيق كلية الزراعة — جامعة الأزهر، فرع السادات. المحاضرات والمواد والامتحانات والجروبات في مكان واحد.</p>
 
         <div class="cta reveal" id="download">
-          <a class="btn btn-download" id="downloadBtn"
-             href="https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.34/AZHAR-AGRI-1.0.34-arm64.apk"
-             download="AZHAR-AGRI-1.0.34-arm64.apk" rel="noopener">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 16.5v2A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
-            <span class="btn-label">تحميل التطبيق</span>
-          </a>
-          <p class="dl-alt" id="altLine" hidden>
-            <a class="btn btn-32" id="downloadBtn32"
-               href="https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.34/AZHAR-AGRI-1.0.34-armv7.apk"
-               download="AZHAR-AGRI-1.0.34-armv7.apk" rel="noopener">
-              <span id="altLabel">ظهرلك «غير متوافق»؟ نزّل نسخة 32 بت</span>
-            </a>
-          </p>
+          <div class="dl-btns">
+            <div class="dl-choice">
+              <a class="btn btn-download" id="downloadBtn"
+                 href="https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.34/AZHAR-AGRI-1.0.34-arm64.apk"
+                 download="AZHAR-AGRI-1.0.34-arm64.apk" rel="noopener">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 16.5v2A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
+                <span class="btn-label">تحميل التطبيق</span>
+              </a>
+              <p class="dl-cap">64 بت · أغلب الموبايلات</p>
+            </div>
+            <div class="dl-choice" id="altLine">
+              <a class="btn btn-download" id="downloadBtn32"
+                 href="https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.34/AZHAR-AGRI-1.0.34-armv7.apk"
+                 download="AZHAR-AGRI-1.0.34-armv7.apk" rel="noopener">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.2-4.2M12 14l-4.2-4.2M4.5 16.5v2A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>
+                <span class="btn-label">تحميل نسخة 32 بت</span>
+              </a>
+              <p class="dl-cap">32 بت · لو ظهر لك (غير متوافق مع هاتفك)</p>
+            </div>
+          </div>
           <p class="meta" id="metaLine">الإصدار 1.0.34 · أندرويد · الحجم ~23 ميجا · مش محتاج حساب على جوجل بلاي</p>
 
           <div class="dl-status" id="dlStatus" hidden>
