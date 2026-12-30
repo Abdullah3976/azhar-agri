@@ -1,6 +1,18 @@
 {
-  "latest": "1.0.39",
+  "latest": "1.0.40",
   "versions": [
+    {
+      "version": "1.0.40",
+      "date": "2026-12-30",
+      "size": "23 MB",
+      "url": "https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.40/AZHAR-AGRI-1.0.40-arm64.apk",
+      "url32": "https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.40/AZHAR-AGRI-1.0.40-armv7.apk",
+      "notes": [
+        "المساعد الذكي رجع يشتغل مع كل الحسابات المعتمدة، وردوده بقت من سيرفر التطبيق.",
+        "لو المساعد كان بيقولك «محتاج إعداد» أو «مش مسموح»، النسخة دي بتحل المشكلة.",
+        "باقي حاجات 1.0.39 زي ما هي: الجروبات للدكاترة والإدارة، وتحديد الكل في بنك الأسئلة."
+      ]
+    },
     {
       "version": "1.0.39",
       "date": "2026-12-28",
