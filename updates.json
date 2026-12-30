@@ -1,6 +1,17 @@
 {
-  "latest": "1.0.40",
+  "latest": "1.0.41",
   "versions": [
+    {
+      "version": "1.0.41",
+      "date": "2026-12-30",
+      "size": "23 MB",
+      "url": "https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.41/AZHAR-AGRI-1.0.41-arm64.apk",
+      "url32": "https://github.com/Abdullah3976/dr-mai-lesson/releases/download/test-1.0.41/AZHAR-AGRI-1.0.41-armv7.apk",
+      "notes": [
+        "عنوان الهيدر في كل الشاشات بقى يبان كامل: مابقاش يتقطع أول حرف في العربي.",
+        "أي عنوان طويل بيتصغّر تلقائيًا بدل ما يتقص، زي «الأسئلة والوحدات» و«اختبار مختلط»."
+      ]
+    },
     {
       "version": "1.0.40",
       "date": "2026-12-30",
